@@ -1,0 +1,159 @@
+{%extends "base.html" %}
+{% block content %}
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f9f8;
+      color: #333;
+    }
+
+    header {
+      color: #00796b;
+      padding: 20px 0;
+      text-align: center;
+    }
+    
+
+    h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      width: 50%; 
+     margin: 0 auto; 
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .intro p {
+      font-size: 1.2rem;
+      color: #555;
+    }
+
+    .story-card {
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .story-card img {
+      width: 100%;
+      height: auto;
+    }
+
+    .story-content {
+      padding: 20px;
+    }
+
+    .story-content h2 {
+      color: #004d40;
+      margin-bottom: 10px;
+    }
+
+    .story-content p {
+      line-height: 1.6;
+      color: #555;
+    }
+
+    
+    .tags {
+      margin-top: 15px;
+    }
+
+    .tag {
+      display: inline-block;
+      background-color: #e0f2f1;
+      color: #00796b;
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 0.9rem;
+      margin-right: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 0;
+      background-color: #e0f2f1;
+      color: #333;
+    }
+
+    @media (min-width: 768px) {
+      .story-card {
+        flex-direction: row;
+      }
+
+      .story-card img {
+        width: 40%;
+      }
+
+      .story-content {
+        width: 60%;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="ab">
+  <header>
+    <h1>Success Stories</h1>
+  </header>
+</div>
+
+  <div class="container">
+    <div class="intro">
+      <p>Discover how NGOs across India are changing lives with the help of dedicated volunteers like you.</p>
+    </div>
+
+    <div class="story-card">
+      <img src="https://restaurantindia.s3.ap-south-1.amazonaws.com/s3fs-public/2020-11/Starbucks%20social.jpg" alt="Education Project">
+      <div class="story-content">
+        <h2>Empowering Girls Through Education</h2>
+        <p>With the help of over 150 volunteers, NGO Asha Foundation brought quality education to 500+ rural girls in Rajasthan. Their confidence and academic performance soared.</p>
+        <div class="tags">
+          <span class="tag">Education</span>
+          <span class="tag">Rural</span>
+          <span class="tag">Girls</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSp6F_yMS5MIrarxSpLl-A54JqpoAheSSWF3Q&s" alt="Healthcare Drive">
+      <div class="story-content">
+        <h2>Village Health Camp Drives</h2>
+        <p>SevaCare NGO organized monthly health camps in tribal regions of Jharkhand. 200 volunteers participated in free checkups, awareness, and follow-ups, reaching 1000+ villagers.</p>
+        <div class="tags">
+          <span class="tag">Healthcare</span>
+          <span class="tag">Awareness</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-card">
+      <img src="https://images.hindustantimes.com/rf/image_size_960x540/HT/p2/2018/05/03/Pictures/colourful-indiranagar-landscape-initiative-residents-cleanliness-kickstarted_d29fbe84-4ee9-11e8-a9dc-143d85bacf22.jpg" alt="Clean-up Drives">
+      <div class="story-content">
+        <h2>Transforming a Slum Through Clean-Up</h2>
+        <p>Volunteers from GreenHeart NGO cleaned and beautified an urban slum in Mumbai. The initiative inspired the locals to maintain hygiene and created community pride.</p>
+        <div class="tags">
+          <span class="tag">Cleanliness</span>
+          <span class="tag">Community</span>
+          <span class="tag">Environment</span>
+        </div>
+      </div>
+    </div>
+</div>
+{% endblock %}
+</body>
+</html>

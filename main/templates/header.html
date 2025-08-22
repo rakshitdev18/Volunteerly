@@ -1,0 +1,85 @@
+{% load static %}
+<style>
+    /* Reset any conflicting styles */
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f7fa;
+        color: #333;
+    }
+    
+    header {
+        background: #ffffff;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        padding: 16px 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .header-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .header-logo img {
+        height: 40px;
+        width: auto;
+    }
+    
+    .header-logo h1 {
+        font-size: 1.8rem;
+        margin: 0;
+        color: #2b6777;
+    }
+    
+
+    .button-box {
+        display: flex;
+        gap: 1rem;
+    }
+    
+    .button-box a {
+        text-decoration: none;
+        background-color: #2b6777;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        font-weight: bold;
+        display: inline-block;
+        transition: background-color 0.3s;
+    }
+
+    .button-box a:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+<header>
+    <div class="header-logo">
+        <a href="{% url 'home' %}" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="{% static 'handshake.png' %}" alt="Volunteerly Logo">
+            <h1>Volunteerly</h1>
+        </a>
+    </div>
+    
+        
+        <!-- Conditional Login/Register Buttons -->
+        <div class="button-box">
+            {% if user.is_authenticated %}
+                <!-- Show profile and logout if user is logged in -->
+                <a href="#">Profile</a>
+                <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <!-- Show login/register buttons if user is not logged in -->
+                {% if request.path == '/' or request.path == '/home' %}
+                    <a href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'joinus' %}">Register</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+</header>

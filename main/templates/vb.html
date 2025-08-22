@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block content %}
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #f4f7f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #2d89e5;
+      color: white;
+      padding: 1rem 2rem;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+    }
+
+    .blog-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding: 2rem;
+      justify-content: center;
+    }
+
+    .blog-card {
+      background-color: white;
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .blog-card:hover {
+      transform: scale(1.02);
+    }
+
+    .blog-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .blog-content {
+      padding: 1rem;
+    }
+
+    .blog-title {
+      font-size: 1.2rem;
+      margin: 0.5rem 0;
+      color: #2d89e5;
+    }
+
+    .blog-description {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .author-info {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: #777;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #2d89e5;
+      color: white;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .blog-container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Volunteer Blogs</h1>
+    <p>Inspiring stories from our community</p>
+  </header>
+
+  <div class="blog-container">
+    <div class="blog-card">
+      <img src="https://d2zcpk7yfyf2dq.cloudfront.net/milaap/image/upload/c_limit,w_603/v1536345017/production/images/uploader_images/4_1536345015.jpg" class="blog-image" alt="Volunteering">
+      <div class="blog-content">
+        <h2 class="blog-title">A Day at the Animal Shelter</h2>
+        <p class="blog-description">
+          Volunteering at the shelter taught me compassion and love. The smiles of rescued animals were the biggest reward.
+        </p>
+        <p class="author-info">By Priya Sharma | 27 July 2025</p>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <img src="https://images.hindustantimes.com/rf/image_size_960x540/HT/p2/2017/05/06/Pictures/hindustan-everyday-education-lawyers-professionals-underprivileged-children_6dace034-327e-11e7-9a19-4de5eae5ad18.jpg" class="blog-image" alt="Teaching Kids">
+      <div class="blog-content">
+        <h2 class="blog-title">Teaching Underprivileged Kids</h2>
+        <p class="blog-description">
+          Spending weekends tutoring children brought meaning to my life. Their eagerness to learn is truly inspiring.
+        </p>
+        <p class="author-info">By Aman Verma | 15 July 2025</p>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <img src="https://cdn.prod.website-files.com/641c39238810d9267f06b597/645a393a33be2c8575f84aba_MTG5.jpg" class="blog-image" alt="Tree Plantation">
+      <div class="blog-content">
+        <h2 class="blog-title">Tree Plantation Drive</h2>
+        <p class="blog-description">
+          We planted over 500 trees in one weekend. It felt amazing to contribute towards a greener tomorrow!
+        </p>
+        <p class="author-info">By Rakshit Arora | 5 July 2025</p>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+</body>
+</html>

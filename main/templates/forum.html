@@ -1,0 +1,532 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <style>
+        :root {
+            --primary: #2b6777;
+            --secondary: #52ab98;
+            --light: #eaf6f6;
+            --white: #ffffff;
+            --text: #333333;
+            --border: #e0e0e0;
+            --highlight: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text);
+            line-height: 1.6;
+            background-color: var(--highlight);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+        
+        .forum-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .forum-title {
+            margin: 0;
+            font-size: 2.5rem;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .forum-description {
+            margin: 0.5rem 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            text-align: center;
+        }
+        
+        .discussion-container {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .main-content {
+            flex: 2;
+            min-width: 0;
+        }
+        
+        .sidebar {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .discussion-card {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .discussion-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .discussion-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 1rem;
+            object-fit: cover;
+        }
+        
+        .discussion-meta {
+            flex: 1;
+        }
+        
+        .discussion-author {
+            margin: 0;
+            font-weight: 600;
+        }
+        
+        .discussion-date {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .discussion-title {
+            margin: 0 0 1rem;
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+        
+        .discussion-excerpt {
+            margin: 0 0 1rem;
+            color: #555;
+        }
+        
+        .discussion-stats {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .stat {
+            display: flex;
+            align-items: center;
+        }
+        
+        .stat i {
+            margin-right: 0.5rem;
+            color: var(--secondary);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #22525e;
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .sidebar-card {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .sidebar-title {
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .category-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .category-item {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .category-item:last-child {
+            border-bottom: none;
+        }
+        
+        .category-link {
+            display: flex;
+            justify-content: space-between;
+            text-decoration: none;
+            color: var(--text);
+        }
+        
+        .category-link:hover {
+            color: var(--primary);
+        }
+        
+        .category-count {
+            background-color: var(--light);
+            color: var(--primary);
+            padding: 0.2rem 0.5rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+        
+        .popular-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            background-color: var(--light);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .tag:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .new-discussion-form {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 2rem 0;
+        }
+        
+        .page-link {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            text-decoration: none;
+            color: var(--text);
+        }
+        
+        .page-link:hover {
+            border-color: var(--primary);
+        }
+        
+        .page-link.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        @media (max-width: 768px) {
+            .discussion-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <section class="forum-header">
+        <div class="container">
+            <h1 class="forum-title">Community Discussions</h1>
+            <p class="forum-description">Connect with volunteers, NGOs, and supporters to share ideas and experiences</p>
+        </div>
+    </section>
+    
+    <div class="container">
+        <div class="discussion-container">
+            <main class="main-content">
+                <div class="new-discussion-form">
+                    <h2 style="margin-top: 0;">Start a New Discussion</h2>
+                    <form>
+                        <div class="form-group">
+                            <label for="title">Discussion Title</label>
+                            <input type="text" id="title" name="title" required placeholder="What's your question or topic?">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" name="category" required>
+                                <option value="">Select a category</option>
+                                <option value="general">General Discussion</option>
+                                <option value="volunteering">Volunteering Experiences</option>
+                                <option value="resources">Resources & Tools</option>
+                                <option value="events">Upcoming Events</option>
+                                <option value="questions">Questions & Answers</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="content">Discussion Content</label>
+                            <textarea id="content" name="content" required placeholder="Share your thoughts, questions, or experiences..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="tags">Tags (comma separated)</label>
+                            <input type="text" id="tags" name="tags" placeholder="e.g., environment, education, fundraising">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline">Cancel</button>
+                            <button type="submit" class="btn btn-secondary">Post Discussion</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <h2>Recent Discussions</h2>
+                
+                <div class="discussion-card">
+                    <div class="discussion-header">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR174zVxEddVqkJlZUNDfGc9whZzgj7UhXD4Q&s" alt="User Avatar" class="user-avatar">
+                        <div class="discussion-meta">
+                            <h4 class="discussion-author">Sarah Johnson</h4>
+                            <p class="discussion-date">Posted 2 hours ago in Volunteering Experiences</p>
+                        </div>
+                    </div>
+                    <h3 class="discussion-title"><a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR174zVxEddVqkJlZUNDfGc9whZzgj7UhXD4Q&s" style="text-decoration: none; color: inherit;">Best practices for organizing community cleanups</a></h3>
+                    <p class="discussion-excerpt">I'm planning a beach cleanup event next month and would love to hear from others who have organized similar events. What worked well? What challenges should I anticipate?</p>
+                    <div class="discussion-stats">
+                        <div class="stat"><i>💬</i> 12 replies</div>
+                        <div class="stat"><i>👁️</i> 84 views</div>
+                        <div class="stat"><i>👍</i> 5 likes</div>
+                    </div>
+                </div>
+                
+                <div class="discussion-card">
+                    <div class="discussion-header">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR174zVxEddVqkJlZUNDfGc9whZzgj7UhXD4Q&s" alt="User Avatar" class="user-avatar">
+                        <div class="discussion-meta">
+                            <h4 class="discussion-author">Michael Chen</h4>
+                            <p class="discussion-date">Posted 1 day ago in Resources & Tools</p>
+                        </div>
+                    </div>
+                    <h3 class="discussion-title"><a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR174zVxEddVqkJlZUNDfGc9whZzgj7UhXD4Q&s" style="text-decoration: none; color: inherit;">Free online tools for NGO project management</a></h3>
+                    <p class="discussion-excerpt">I've compiled a list of free tools that our NGO has found incredibly helpful for managing volunteers and projects. Would love to hear what others are using!</p>
+                    <div class="discussion-stats">
+                        <div class="stat"><i>💬</i> 8 replies</div>
+                        <div class="stat"><i>👁️</i> 56 views</div>
+                        <div class="stat"><i>👍</i> 14 likes</div>
+                    </div>
+                </div>
+                
+                <div class="discussion-card">
+                    <div class="discussion-header">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR174zVxEddVqkJlZUNDfGc9whZzgj7UhXD4Q&s" alt="User Avatar" class="user-avatar">
+                        <div class="discussion-meta">
+                            <h4 class="discussion-author">Green Earth Foundation</h4>
+                            <p class="discussion-date">Posted 3 days ago in Upcoming Events</p>
+                        </div>
+                    </div>
+                    <h3 class="discussion-title"><a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR174zVxEddVqkJlZUNDfGc9whZzgj7UhXD4Q&s" style="text-decoration: none; color: inherit;">Annual Tree Planting Day - Volunteers Needed!</a></h3>
+                    <p class="discussion-excerpt">We're organizing our annual community tree planting event on June 5th. Looking for volunteers to help plant 500 native trees in the city park.</p>
+                    <div class="discussion-stats">
+                        <div class="stat"><i>💬</i> 5 replies</div>
+                        <div class="stat"><i>👁️</i> 120 views</div>
+                        <div class="stat"><i>👍</i> 22 likes</div>
+                    </div>
+                </div>
+                
+                <div class="pagination">
+                    <a href="#" class="page-link active">1</a>
+                    <a href="#" class="page-link">2</a>
+                    <a href="#" class="page-link">3</a>
+                    <a href="#" class="page-link">Next →</a>
+                </div>
+            </main>
+            
+            <aside class="sidebar">
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">Discussion Categories</h3>
+                    <ul class="category-list">
+                        <li class="category-item">
+                            <a href="#" class="category-link">
+                                <span>General Discussion</span>
+                                <span class="category-count">24</span>
+                            </a>
+                        </li>
+                        <li class="category-item">
+                            <a href="#" class="category-link">
+                                <span>Volunteering Experiences</span>
+                                <span class="category-count">18</span>
+                            </a>
+                        </li>
+                        <li class="category-item">
+                            <a href="#" class="category-link">
+                                <span>Resources & Tools</span>
+                                <span class="category-count">15</span>
+                            </a>
+                        </li>
+                        <li class="category-item">
+                            <a href="#" class="category-link">
+                                <span>Upcoming Events</span>
+                                <span class="category-count">9</span>
+                            </a>
+                        </li>
+                        <li class="category-item">
+                            <a href="#" class="category-link">
+                                <span>Questions & Answers</span>
+                                <span class="category-count">32</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">Popular Tags</h3>
+                    <div class="popular-tags">
+                        <a href="#" class="tag">#environment</a>
+                        <a href="#" class="tag">#fundraising</a>
+                        <a href="#" class="tag">#education</a>
+                        <a href="#" class="tag">#volunteers</a>
+                        <a href="#" class="tag">#community</a>
+                        <a href="#" class="tag">#sustainability</a>
+                        <a href="#" class="tag">#events</a>
+                        <a href="#" class="tag">#resources</a>
+                    </div>
+                </div>
+                
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">Forum Rules</h3>
+                    <ol style="padding-left: 1.2rem; margin: 0; font-size: 0.9rem;">
+                        <li style="margin-bottom: 0.5rem;">Be respectful to all members</li>
+                        <li style="margin-bottom: 0.5rem;">No spam or self-promotion</li>
+                        <li style="margin-bottom: 0.5rem;">Keep discussions relevant</li>
+                        <li style="margin-bottom: 0.5rem;">Use appropriate language</li>
+                        <li>Report any issues to moderators</li>
+                    </ol>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+        // Simple form enhancement to show character count for textarea
+        const textarea = document.getElementById('content');
+        const charCount = document.createElement('div');
+        charCount.style.textAlign = 'right';
+        charCount.style.fontSize = '0.8rem';
+        charCount.style.color = '#666';
+        textarea.parentNode.insertBefore(charCount, textarea.nextSibling);
+        
+        textarea.addEventListener('input', function() {
+            const remaining = 1000 - this.value.length;
+            charCount.textContent = `${this.value.length}/1000 characters`;
+            
+            if (remaining < 0) {
+                charCount.style.color = 'red';
+            } else if (remaining < 100) {
+                charCount.style.color = 'orange';
+            } else {
+                charCount.style.color = '#666';
+            }
+        });
+        
+        // Simulate category and tag links
+        document.querySelectorAll('.category-link, .tag').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const text = this.textContent || this.innerText;
+                document.getElementById('category').value = text.replace(/\d+/g, '').trim();
+                document.getElementById('title').focus();
+            });
+        });
+    </script>
+{% endblock %}
+</body>
+</html>

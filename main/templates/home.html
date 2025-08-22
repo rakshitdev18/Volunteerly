@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<style>
+    .hero {
+        padding: 4rem 2rem;
+        text-align: center;
+        background: linear-gradient(to right, #2b6777, #52ab98);
+        color: white;
+    }
+
+    .hero h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin: auto;
+    }
+    
+    .hero button {
+        background: white;
+        color: #2b6777;
+        border: none;
+        padding: 12px 30px;
+        font-size: 1.1rem;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 600;
+        margin-top: 10px;
+    }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 3rem 2rem;
+            background-color: #eaf6f6;
+        }
+
+        .feature {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .feature h3 {
+            color: #2b6777;
+        }
+
+    .slideshow-container {
+        width: 110%;
+        max-width: 1500px;
+        position: relative;
+        margin: 20px auto;
+        height: 600px;
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        right: 92px; /* Adjusted for better alignment */
+    }
+
+    .slide {
+        display: none;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        animation: fade 1.5s ease-in-out;
+    }
+    
+    a{
+        text-decoration:none;
+        color:#2b6777
+    }
+
+    .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    @keyframes fade {
+        from {opacity: .4} 
+        to {opacity: 1}
+    }
+
+    .slideshow-controls {
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    .dot {
+        height: 10px;
+        width: 10px;
+        margin: 0 5px;
+        background-color: #bbb;
+        border-radius: 50%;
+        display: inline-block;
+        transition: background-color 0.6s ease;
+        cursor: pointer;
+    }
+
+    .active {
+        background-color: #2b6777;
+    }
+</style>
+<section class="hero">
+    <h2>Bridging Gap Between NGOs and Volunteers</h2>
+    <p>A seamless platform to discover, connect, and serve together for a better world.</p>
+    <form action="{% url 'joinus' %}" method="get">
+        <button><b><i>JOIN US</i></b></button>
+    </form>
+
+    <div class="slideshow-container">
+        <!-- Slides -->
+        <div class="slide fade">
+            <img src="{% static 'img1.jpg' %}" alt="Volunteers working together">
+        </div>
+        
+        <div class="slide fade">
+            <img src="{% static 'img2.jpg' %}" alt="Community service">
+        </div>
+        
+        <!-- Add more slides as needed -->
+        
+        <!-- Navigation dots -->
+        <div class="slideshow-controls">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <!-- Add more dots matching number of slides -->
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature">
+    <h3><a href="{% url 'ngo' %}">NGO listing</a></h3>
+    <p>Find verified NGOs in your area based on cause and location.</p>
+    </div>
+    <div class="feature">
+        <h3><a href="{% url 'opp' %}">Volunteer Opportunities</a></h3>
+        <p>Explore open volunteering events and roles based on your interests.</p>
+    </div>
+    <div class="feature">
+        <h3><a href="{% url 'dashboard' %}">Event Dashboard</a></h3>
+        <p>Track upcoming events, join teams, and manage your volunteering schedule.</p>
+    </div>
+    <div class="feature">
+        <h3><a href="{% url 'don' %}">Donation</a></h3>
+        <p>Donate some money to NGOs working in a domain or crowdfunding.</p>
+    </div>
+    <div class="feature">
+        <h3><a href="{% url 'csr' %}">CSR Plan</a></h3>
+        <p>Corporate social responsibility solutions tailored for businesses</p>
+    </div>
+    <div class="feature">
+        <h3><a href="{% url 'blog' %}">Volunteer Blogs</a></h3>
+        <p>Read inspiring stories and experiences from our volunteer community</p>
+    </div>
+    <div class="feature">
+        <h3><a href="{% url 'forum' %}">Discussion Forum</a></h3>
+        <p>Connect with other volunteers and NGOs to share ideas and best practice</p>
+    </div>
+    <div class="feature">
+        <h3><a href="{% url 'ss' %}">Success Stories</a></h3>
+        <p>Discover the impact we've made together through volunteering</p>
+    </div>
+</section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let slideIndex = 0;
+            const slides = document.getElementsByClassName("slide");
+            const dots = document.getElementsByClassName("dot");
+            
+            function showSlides() {
+                // Hide all slides
+                for (let i = 0; i < slides.length; i++) {
+                    slides[i].style.display = "none";  
+                    dots[i].className = dots[i].className.replace(" active", "");
+                }
+                
+                // Show current slide and activate dot
+                slides[slideIndex].style.display = "block";
+                dots[slideIndex].className += " active";
+                
+                // Move to next slide (loop back to 0 after last slide)
+                slideIndex = (slideIndex + 1) % slides.length;
+                
+                // Change slide every 3 seconds
+                setTimeout(showSlides, 3000);
+            }
+            
+            // Start slideshow
+            showSlides();
+            
+            // Add click handlers for dots
+            for (let i = 0; i < dots.length; i++) {
+                dots[i].addEventListener('click', function() {
+                    slideIndex = i - 1; // Will be incremented to i in showSlides
+                    showSlides();
+                });
+            }
+        });
+    </script>
+{% endblock content %}
+</html>

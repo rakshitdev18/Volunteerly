@@ -1,0 +1,452 @@
+{% extends "base.html" %}
+{% block content %}
+    <style>
+        :root {
+            --primary: #2b6777;
+            --secondary: #52ab98;
+            --light: #eaf6f6;
+            --white: #ffffff;
+            --text: #333333;
+            --highlight: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(43, 103, 119, 0.9), rgba(43, 103, 119, 0.9));
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .section {
+            padding: 4rem 0;
+        }
+        
+        .section-light {
+            background-color: var(--highlight);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .benefit-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .camp-types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+        
+        .camp-card {
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px;
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .camp-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .camp-content {
+            padding: 1.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #22525e;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .partnership-form {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .testimonials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+        
+        .testimonial {
+            flex: 1;
+            min-width: 300px;
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            margin-top: 1rem;
+            color: var(--primary);
+        }
+        
+        .logo-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            align-items: center;
+            margin: 3rem 0;
+        }
+        
+        .partner-logo {
+            height: 60px;
+            width: auto;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        
+        .partner-logo:hover {
+            opacity: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>    
+    <section class="hero">
+        <div class="container">
+            <h1>Corporate Partnership Program</h1>
+            <p>Create meaningful impact through employee engagement camps and CSR initiatives</p>
+            <a href="#contact" class="btn">Get Started</a>
+        </div>
+    </section>
+    
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Why Partner With Us?</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto;">
+                Our corporate partnership program offers unique opportunities for your organization to make a difference while 
+                boosting employee morale and fulfilling CSR objectives through well-organized camps and volunteer activities.
+            </p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">👥</div>
+                    <h3>Team Building</h3>
+                    <p>Strengthen employee relationships through meaningful shared experiences outside the office environment.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">📈</div>
+                    <h3>CSR Fulfillment</h3>
+                    <p>Meet your corporate social responsibility goals with measurable impact reports and documentation.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">🌟</div>
+                    <h3>Brand Enhancement</h3>
+                    <p>Boost your company's reputation as a socially responsible organization in the community.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>Tailored Programs</h3>
+                    <p>Custom-designed camps that align with your company values and employee interests.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">📊</div>
+                    <h3>Impact Measurement</h3>
+                    <p>Receive detailed reports on the social impact created by your team's participation.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">📷</div>
+                    <h3>Media Coverage</h3>
+                    <p>Opportunities for positive PR through our media partnerships.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section section-light">
+        <div class="container">
+            <h2 class="section-title">Our Camp Programs</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto;">
+                We offer a variety of corporate camp programs that can be customized to your team size, schedule, and 
+                social impact focus areas.
+            </p>
+            
+            <div class="camp-types">
+                <div class="camp-card">
+                    <img src="https://greenhouse.agency/wp-content/uploads/2021/12/imgonline-com-ua-CompressToSize-fKBJ59X8hJv1mt.jpg" alt="Environmental Camp" class="camp-image">
+                    <div class="camp-content">
+                        <h3>Environmental Conservation</h3>
+                        <p>Tree planting, beach cleanups, and sustainability workshops that make a visible difference.</p>
+                        <ul>
+                            <li>Half-day or full-day programs</li>
+                            <li>Teams of 10-100 volunteers</li>
+                            <li>Impact measurement included</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="camp-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9LUUzYF4fblv21GDhWIj5xVxi8aXhneweRg&s" alt="Education Camp" class="camp-image">
+                    <div class="camp-content">
+                        <h3>Education Outreach</h3>
+                        <p>School refurbishment, teaching assistance, and mentorship programs for underprivileged children.</p>
+                        <ul>
+                            <li>1-5 day commitments</li>
+                            <li>Skill-based volunteering</li>
+                            <li>Pre-camp training provided</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="camp-card">
+                    <img src="https://duttafoundation.org/wp-content/uploads/2024/02/Community-1.jpg" alt="Community Camp" class="camp-image">
+                    <div class="camp-content">
+                        <h3>Community Development</h3>
+                        <p>Building homes, community centers, and infrastructure for marginalized communities.</p>
+                        <ul>
+                            <li>Weekend or weekday options</li>
+                            <li>Team-building focused</li>
+                            <li>No special skills required</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Our Corporate Partners</h2>
+            <div class="logo-grid">
+                <img src="https://consultaxx.com/wp-content/webp-express/webp-images/uploads/2021/05/pexels-photo-269077-768x512.jpeg.webp" alt="Company 1" class="partner-logo">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV_qEIT41XOfbUqjgn3w05Es-qWoZ8h1XYxA&s" alt="Company 2" class="partner-logo">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqILw18oX7XKfZCzs-DwfuBON-umUi7CHQrw&s" alt="Company 3" class="partner-logo">
+               
+            </div>
+            
+            <div class="testimonials">
+                <div class="testimonial">
+                    <p>"Our annual volunteer camp with Volunteerly has become a highlight for our employees. The organization's 
+                        professionalism and the meaningful impact we create together make this partnership invaluable."</p>
+                    <div class="testimonial-author">- Michael T., CSR Director, TechCorp</div>
+                </div>
+                
+                <div class="testimonial">
+                    <p>"We've partnered with Volunteerly for three consecutive years for our team-building activities. The camps 
+                        are exceptionally well-organized and our employees always return energized and more connected."</p>
+                    <div class="testimonial-author">- Sarah L., HR Manager, GreenBank</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact" class="section section-light">
+        <div class="container">
+            <h2 class="section-title">Organize a Camp With Us</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem;">
+                Complete this form and our corporate partnerships team will contact you within 2 business days to discuss 
+                custom camp options for your organization.
+            </p>
+            
+            <div class="partnership-form">
+                <form >
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="title">Job Title</label>
+                            <input type="text" id="title" name="title" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="company">Company Name</label>
+                            <input type="text" id="company" name="company" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="employees">Approx. Employees</label>
+                            <select id="employees" name="employees" required>
+                                <option value="">Select</option>
+                                <option value="10-50">10-50</option>
+                                <option value="51-100">51-100</option>
+                                <option value="101-250">101-250</option>
+                                <option value="251-500">251-500</option>
+                                <option value="500+">500+</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="interest">Camp Type of Interest</label>
+                        <select id="interest" name="interest" required>
+                            <option value="">Select</option>
+                            <option value="environmental">Environmental Conservation</option>
+                            <option value="education">Education Outreach</option>
+                            <option value="community">Community Development</option>
+                            <option value="custom">Custom Program</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="date">Preferred Timeframe</label>
+                        <input type="text" id="date" name="date" placeholder="e.g., Q3 2023, November 2023, etc.">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Additional Information</label>
+                        <textarea id="message" name="message" placeholder="Tell us about your goals, team size, budget, or any special requirements"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn">Submit Partnership Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Simple form interaction enhancements
+        document.querySelectorAll('input, select, textarea').forEach(el => {
+            el.addEventListener('focus', function() {
+                this.style.borderColor = '#2b6777';
+                this.style.boxShadow = '0 0 0 2px rgba(43, 103, 119, 0.2)';
+            });
+            
+            el.addEventListener('blur', function() {
+                this.style.borderColor = '#ddd';
+                this.style.boxShadow = 'none';
+            });
+        });
+    </script>
+    {% endblock %}
+</body>
+</html>

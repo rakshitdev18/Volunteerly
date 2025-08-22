@@ -1,0 +1,324 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Volunteerly – NGO Directory</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: #2b6777;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header img {
+      height: 40px;
+      width: auto;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      margin: 0;
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .header-nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .header-nav a:hover {
+      background-color: rgba(255,255,255,0.2);
+    }
+
+    .hero {
+      padding: 4rem 2rem;
+      text-align: center;
+      background: linear-gradient(to right, #2b6777, #52ab98);
+      color: white;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+    }
+
+    .search-container {
+      max-width: 800px;
+      margin: 0 auto 2rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 30px;
+      border: none;
+      font-size: 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .directory {
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+.ngo-card {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .ngo-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    }
+
+.ngo-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1rem;
+}
+
+.ngo-logo {
+  height: 50px;
+  width: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ngo-header a {
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: bold;
+  color: #2b6777; /* green shade */
+  transition: color 0.3s;
+}
+
+.ngo-header a:hover {
+  color: #1b5e20;
+}
+
+    .ngo-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #eaf6f6;
+    }
+
+    .ngo-title {
+      font-size: 1.2rem;
+      color: #2b6777;
+      margin: 0;
+    }
+
+    .ngo-card p {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 1rem;
+    }
+
+    .category {
+      display: inline-block;
+      background-color: #eaf6f6;
+      color: #2b6777;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background-color: #2b6777;
+      color: white;
+      margin-top: 2rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links a {
+      color: white;
+      text-decoration: none;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+      }
+      
+      .header-nav {
+        width: 100%;
+        justify-content: space-around;
+      }
+      
+      .hero h2 {
+        font-size: 2rem;
+      }
+      
+      .directory {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-logo">
+      <img src="{% static 'handshake.png' %}" alt="Volunteerly Logo">
+      <h1>Volunteerly</h1>
+    </div>
+    <nav class="header-nav">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="#">Directory</a>
+      <a href="{% url 'joinus' %}">Join</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Find NGOs Near You</h2>
+    <p>Connect with trusted Non-Governmental Organizations working on social impact, education, environment, and more.</p>
+    <div class="search-container">
+      <input type="text" class="search-input" placeholder="Search by name, cause, or location...">
+    </div>
+  </section>
+
+  <section class="directory">
+    <div class="ngo-card">
+      <div class="ngo-header">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgwrQ_f9ye0K9YHX--LFkXimxmoECeV1h8Tw&s" alt="Green Earth Foundation Logo" class="ngo-logo">
+        <h3>Green Earth Foundation</h3>
+      </div>
+      <span class="category">Environment</span>
+      <p>Focused on sustainability and environmental awareness. Works in rural communities to plant trees and promote clean energy.</p>
+    </div>
+    <div class="ngo-card">
+      <div class="ngo-header">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlg-jJx89NZQIDJv7wIeSRBNXqgKEk_9bO2Q&s" alt="EduRise Logo" class="ngo-logo">
+        <h3 class="ngo-title">EduRise</h3>
+      </div>
+      <span class="category">Education</span>
+      <p>Empowering underprivileged children through access to free education and mentorship programs across India.</p>
+    </div>
+    <div class="ngo-card">
+      <div class="ngo-header">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIMTNJSBNLVzRPrh_gvTcj-B_9S8aAOZQkRw&s" alt="Health4All Logo" class="ngo-logo">
+        <h3 class="ngo-title">Health4All</h3>
+      </div>
+      <span class="category">Healthcare</span>
+      <p>Dedicated to delivering primary healthcare and hygiene awareness in underserved regions and slums.</p>
+    </div>
+    <div class="ngo-card">
+      <div class="ngo-header">
+        <img src="https://www.iriaraj.in/iriabulletin/wp-content/uploads/2019/07/image_1.jpg" alt="WomenStrong India Logo" class="ngo-logo">
+        <h3 class="ngo-title">WomenStrong India</h3>
+      </div>
+      <span class="category">Women's Rights</span>
+      <p>Works toward women's empowerment, legal aid, skill development, and leadership in marginalized communities.</p>
+    </div>
+    <div class="ngo-card">
+      <div class="ngo-header">
+        <img src="https://discover.give.do/static/img/logos/IAY/0a3b59e2-1a24-4d86-a7d4-c3cbd2618ba1.jpg" alt="Animal Care Trust Logo" class="ngo-logo">
+        <h3 class="ngo-title">Animal Care Trust</h3>
+      </div>
+      <span class="category">Animal Welfare</span>
+      <p>Rescuing and rehabilitating stray animals while promoting responsible pet ownership.</p>
+    </div>
+    <div class="ngo-card">
+      <div class="ngo-header">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_daUeAY2QvPkR82TzJkDptnkfdtWe2vtoPQ&s" alt="Clean Water Initiative Logo" class="ngo-logo">
+        <h3 class="ngo-title">Clean Water Initiative</h3>
+      </div>
+      <span class="category">Environment</span>
+      <p>Providing clean drinking water solutions to communities affected by water scarcity.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="#">About Us</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Contact</a>
+    </div>
+    <p>© 2025 Volunteerly. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Simple search functionality
+    document.querySelector('.search-input').addEventListener('input', function(e) {
+      const searchTerm = e.target.value.toLowerCase();
+      const cards = document.querySelectorAll('.ngo-card');
+      
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        if (text.includes(searchTerm)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
