@@ -171,7 +171,11 @@
                 </div>
                 <button class="login-btn" type="submit">Login</button>
             </form>
-
+             {% if error %}
+    <div style="color: red; margin-bottom: 15px;">
+        {{ error }}
+    </div>
+{% endif %}
             <div class="footer-text">
                 Don't have an account? <a href="{% url 'joinus' %}">Register</a>
             </div>

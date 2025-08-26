@@ -89,6 +89,12 @@
             background-color: #45a049;
         }
         
+        .pp{
+            margin-top: 10px;
+            margin-bottom: 20px;
+            text-align: right;
+            margin-right: 10px;
+        }
         
         
         /* Responsive Adjustments */
@@ -157,11 +163,16 @@
     <div class="auth-container">
         <h2>PROFILE</h2>
         <div class="avatar">
-  <img src="https://via.placeholder.com/400x400" alt="Profile photo" />
-    </div>
+            <div class="avatar">
+                <img  src="/media/{{ profile.avatar }}" alt="Profile photo" />
+            </div>
+       </div
 
-         <form method="POST" action="{% url 'saveenq' %}">
+         <form method="POST" action="{% url 'profile' %}">
                 {% csrf_token %}
+            <div class ="pp">
+                    <input type="file" id="avatar" name="avatar" accept="image/*" style="color: transparent;">
+            </div>
             <div class="form-row">
                 <div class="form-group">
                     <label for="first_name">First Name</label>
@@ -178,26 +189,18 @@
             </div>
             <div class="form-group">
                 <label for="password">Contact Number</label>
-                <input type="text" id="password" name="password" maxlength="10" required>
+                <input type="number" id="password" name="phone" maxlength="10" required>
             </div>
             <div class="form-group">
                 <label for="confirm_password">Add Bio</label>
-                <input type="textarea" id="confirm_password" name="confirm_password" >
+                <input type="textarea" id="confirm_password" name="bio" >
             </div>
 
             <div class="form-group"><div class="skills-section">
                 <label for="skills">Add Skills</label>
-                <input type="text" id="skillInput" placeholder="Type and press Enter" />
+                <input type="text" id="skillInput" name="skills" placeholder="Type and press Enter" />
                 <div id="skillsContainer" class="skills">      
             </div>
-            {% comment %} <div class="form-group">
-                <label for="city">CITY</label>
-                <input type="text" id="city" name="city" required>
-            </div>
-            <div class="form-group">
-                <label for="email">STATE</label>
-                <input type="email" id="email" name="email" required>
-            </div> {% endcomment %}
             <br>
             <div>
             <label for="state">Add State and City</label>
@@ -229,7 +232,7 @@
             });
             </script>
             <br>
-                <button type="submit" class="register-btn">UPDATE PROFILE</button>
+                <a href= "{% url 'profile' %}">Save Profile</a>
         </form>
     </div>
     </body>

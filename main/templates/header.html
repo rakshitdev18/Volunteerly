@@ -34,10 +34,10 @@
         color: #2b6777;
     }
     
-
     .button-box {
         display: flex;
         gap: 1rem;
+        align-items: center;
     }
     
     .button-box a {
@@ -52,7 +52,13 @@
     }
 
     .button-box a:hover {
-        background-color: #0056b3;
+        background-color: #1a4d5a;
+    }
+    
+    .welcome-text {
+        color: #2b6777;
+        font-weight: bold;
+        margin-right: 10px;
     }
 </style>
 
@@ -64,22 +70,17 @@
         </a>
     </div>
     
-        
-        <!-- Conditional Login/Register Buttons -->
-        <div class="button-box">
-            {% if user.is_authenticated %}
-                <!-- Show profile and logout if user is logged in -->
-                <a href="#">Profile</a>
-                <a href="{% url 'logout' %}">Logout</a>
-            {% else %}
-                <!-- Show login/register buttons if user is not logged in -->
-                {% if request.path == '/' or request.path == '/home' %}
-                    <a href="{% url 'login' %}">Login</a>
-                    <a href="{% url 'joinus' %}">Register</a>
-                {% else %}
-                    <a href="{% url 'login' %}">Login</a>
-                {% endif %}
-            {% endif %}
-        </div>
-    </div>
+<div class="button-box">
+    {% if request.session.user_logged_in %}
+        <a href="{% url 'profile' %}">Hi {{ request.session.user_first_name }}</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    {% else %}
+        {% if request.path == '/' or request.path == '/home' %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'joinus' %}">Register</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+        {% endif %}
+    {% endif %}
+</div>
 </header>

@@ -17,6 +17,9 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from main import views
+from django.conf import settings
+from django.conf.urls.static import static
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -24,7 +27,6 @@ urlpatterns = [
     path('joinus', views.joinus, name='joinus'),
     path('saveenq/' , views.saveenq, name='saveenq'),
     path('login/', views.login, name='login'),
-    path('logout/', views.logout, name='logout'),
     path('NGO_listings/', views.trying, name='ngo'),
     path('opportunities/', views.opportunities, name='opp'),
     path('dashboard/', views.dashboard, name='dashboard'),
@@ -33,5 +35,11 @@ urlpatterns = [
     path('blog/', views.blog, name='blog'),
     path('forum/', views.forum, name='forum'),
     path('ss/', views.sst, name='ss'),
-    path('profile/', views.profile, name='profile')
+    path('profile/', views.profile, name='profile'),
+    path('logout/', views.logout, name='logout')
+
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
